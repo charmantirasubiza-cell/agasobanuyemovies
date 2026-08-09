@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="rw">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+      content="Agasobanuye Movies - Films, Series n'Abasobanuzi">
+
+<title>AGASOBANUYE MOVIES</title>
+
+<link rel="stylesheet" href="./style.css">
+
+<style>
+
+/* =====================================================
+   DIRECT VIDEO PLAYER
+===================================================== */
+
+#agasobanuyePlayer {
+
+    display:none;
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:999999;
+
+    background:rgba(0,0,0,.92);
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+}
+
+
+#agasobanuyePlayer.show {
+
+    display:flex;
+
+}
+
+
+.player-box {
+
+    width:min(1000px,96vw);
+
+    max-height:95vh;
+
+    overflow:auto;
+
+    background:#111;
+
+    border:1px solid #333;
+
+    border-radius:12px;
+
+    padding:20px;
+
+    position:relative;
+
+}
+
+
+.player-box h2 {
+
+    color:#fff;
+
+    margin:0 50px 15px 0;
+
+}
+
+
+#mainVideo {
+
+    width:100%;
+
+    max-height:72vh;
+
+    background:#000;
+
+    border-radius:8px;
+
+}
+
+
+.close-player {
+
+    position:absolute;
+
+    right:15px;
+
+    top:15px;
+
+    width:40px;
+
+    height:40px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:#d00000;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+}
+
+
+.episode-buttons {
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-top:15px;
+
+}
+
+
+.episode-button {
+
+    border:1px solid #555;
+
+    background:#222;
+
+    color:#fff;
+
+    border-radius:6px;
+
+    padding:9px 14px;
+
+    cursor:pointer;
+
+}
+
+
+.episode-button.active {
+
+    background:#d00000;
+
+    border-color:#d00000;
+
+}
+
+
+/* =====================================================
+   UPLOADED MOVIES
+===================================================== */
+
+#adminUploadedMovies {
+
+    margin-top:20px;
+
+}
+
+
+.admin-movie-title {
+
+    margin-bottom:15px;
+
+}
+
+
+/* =====================================================
+   NO RESULT
+===================================================== */
+
+.no-result {
+
+    color:blue;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    padding:20px;
+
+}
+
+
+/* =====================================================
+   THEME BUTTON
+===================================================== */
+
+.theme-button {
+
+    position:fixed;
+
+    right:20px;
+
+    bottom:20px;
+
+    z-index:5000;
+
+    border:0;
+
+    border-radius:50%;
+
+    width:48px;
+
+    height:48px;
+
+    background:#d00000;
+
+    color:#fff;
+
+    cursor:pointer;
+
+    font-size:20px;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="navbar">
+
+    <a href="index.html"
+       class="logo">
+
+        AGASOBANUYE
+        <span>MOVIES</span>
+
+    </a>
+
+
+    <ul
+        class="nav-links"
+        id="navLinks">
+
+        <li>
+            <a href="index.html">
+                Ahabanza
+            </a>
+        </li>
+
+        <li>
+            <a href="#movies">
+                Films
+            </a>
+        </li>
+
+        <li>
+            <a href="#series">
+                Series
+            </a>
+        </li>
+
+        <li>
+            <a href="#categories">
+                Categories
+            </a>
+        </li>
+
+        <li>
+            <a href="#interpreters">
+                Abasobanuzi
+            </a>
+        </li>
+
+    </ul>
+
+
+    <div class="nav-right">
+
+        <form
+            class="search-box"
+            id="searchForm">
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Shakisha film, series cyangwa umusobanuzi..."
+            >
+
+            <button type="submit">
+                Shakisha
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button">
+
+        ☰
+
+    </button>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+
+            AGASOBANUYE MOVIES
+
+        </div>
+
+
+        <h1 class="hero-title">
+
+            Murakaza neza
+
+            <span>
+                kuri Agasobanuye Movies
+            </span>
+
+        </h1>
+
+
+        <div class="hero-meta">
+
+            <span class="rating">
+                ★ HD
+            </span>
+
+            <span class="dot"></span>
+
+            <span>
+                Films & Series
+            </span>
+
+            <span class="dot"></span>
+
+            <span>
+                Kinyarwanda
+            </span>
+
+        </div>
+
+
+        <p class="hero-desc">
+
+            Murakaza neza kuri Agasobanuye Movies.
+            Reba films na series bisobanuye mu Kinyarwanda.
+
+            <br>
+
+            hamwe na
+            <strong>
+                Diqrix, Charmant, Tedroc
+            </strong>
+
+        </p>
+
+
+        <div class="hero-actions">
+
+            <a
+                href="#movies"
+                class="btn-watch">
+
+                Reba Films
+
+            </a>
+
+
+            <a
+                href="#series"
+                class="btn-more">
+
+                Reba Series
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     TRENDING
+===================================================== -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            TRENDING MOVIES
+        </h2>
+
+    </div>
+
+
+    <div
+        id="trendingMovies"
+        class="movies-grid">
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CATEGORIES
+===================================================== -->
+
+<section
+    class="section"
+    id="categories">
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            CATEGORIES
+        </h2>
+
+    </div>
+
+
+    <div
+        id="categoryButtons"
+        class="categories">
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MOVIES
+===================================================== -->
+
+<section
+    class="section"
+    id="movies">
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            FILMS NSHYA
+        </h2>
+
+    </div>
+
+
+    <div
+        id="moviesGrid"
+        class="movies-grid">
+
+    </div>
+
+
+    <div
+        id="movieNoResult"
+        class="no-result"
+        style="display:none;">
+
+        No result found
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SERIES
+===================================================== -->
+
+<section
+    class="section"
+    id="series">
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            SERIES NSHYA
+        </h2>
+
+    </div>
+
+
+    <div
+        id="seriesGrid"
+        class="movies-grid">
+
+    </div>
+
+
+    <div
+        id="seriesNoResult"
+        class="no-result"
+        style="display:none;">
+
+        No result found
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABASOBANUZI
+===================================================== -->
+
+<section
+    class="section"
+    id="interpreters">
+
+    <div class="section-header">
+
+        <h2 class="section-title">
+            ABASOBANUZI
+        </h2>
+
+    </div>
+
+
+    <div
+        id="interpreterGrid"
+        class="interpreter-grid">
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     VIDEO PLAYER
+===================================================== -->
+
+<div
+    id="agasobanuyePlayer">
+
+
+    <div class="player-box">
+
+
+        <button
+            id="closePlayer"
+            class="close-player">
+
+            ✕
+
+        </button>
+
+
+        <h2
+            id="playerTitle">
+        </h2>
+
+
+        <video
+            id="mainVideo"
+            controls
+            playsinline
+            preload="metadata">
+
+        </video>
+
+
+        <div
+            id="episodeButtons"
+            class="episode-buttons">
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     THEME BUTTON
+===================================================== -->
+
+<button
+    id="themeButton"
+    class="theme-button"
+    title="Change theme">
+
+    🌓
+
+</button>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-logo">
+
+        AGASOBANUYE
+        <span>MOVIES</span>
+
+    </div>
+
+
+    <ul class="footer-links">
+
+        <li>
+            <a href="index.html">
+                Ahabanza
+            </a>
+        </li>
+
+        <li>
+            <a href="#movies">
+                Films
+            </a>
+        </li>
+
+        <li>
+            <a href="#series">
+                Series
+            </a>
+        </li>
+
+        <li>
+            <a href="#categories">
+                Categories
+            </a>
+        </li>
+
+        <li>
+            <a href="#interpreters">
+                Abasobanuzi
+            </a>
+        </li>
+
+    </ul>
+
+
+    <p class="footer-copy">
+
+        © 2026 Agasobanuye Movies
+
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     ALL JAVASCRIPT DIRECTLY IN INDEX.HTML
+===================================================== -->
+
+<script>
+
+/* =====================================================
+   STORAGE
+===================================================== */
+
+const MOVIES_KEY =
+    "agasobanuye_movies";
+
+const CATEGORIES_KEY =
+    "agasobanuye_categories";
+
+const INTERPRETERS_KEY =
+    "agasobanuye_interpreters";
+
+
+/* =====================================================
+   INDEXED DB
+===================================================== */
+
+const DB_NAME =
+    "AgasobanuyeMoviesDB";
+
+const DB_VERSION =
+    1;
+
+const VIDEO_STORE =
+    "videos";
+
+const POSTER_STORE =
+    "posters";
+
+
+function openDatabase() {
+
+    return new Promise(
+        (resolve,reject) => {
+
+            const request =
+                indexedDB.open(
+                    DB_NAME,
+                    DB_VERSION
+                );
+
+
+            request.onupgradeneeded =
+                function(event) {
+
+                    const db =
+                        event.target.result;
+
+
+                    if (
+                        !db.objectStoreNames
+                            .contains(
+                                VIDEO_STORE
+                            )
+                    ) {
+
+                        db.createObjectStore(
+                            VIDEO_STORE
+                        );
+
+                    }
+
+
+                    if (
+                        !db.objectStoreNames
+                            .contains(
+                                POSTER_STORE
+                            )
+                    ) {
+
+                        db.createObjectStore(
+                            POSTER_STORE
+                        );
+
+                    }
+
+                };
+
+
+            request.onsuccess =
+                function(event) {
+
+                    resolve(
+                        event.target.result
+                    );
+
+                };
+
+
+            request.onerror =
+                function(event) {
+
+                    reject(
+                        event.target.error
+                    );
+
+                };
+
+        }
+    );
+
+}
+
+
+function getVideo(id) {
+
+    return openDatabase()
+    .then(
+        db => {
+
+            return new Promise(
+                (resolve,reject) => {
+
+                    const transaction =
+                        db.transaction(
+                            VIDEO_STORE,
+                            "readonly"
+                        );
+
+
+                    const store =
+                        transaction
+                        .objectStore(
+                            VIDEO_STORE
+                        );
+
+
+                    const request =
+                        store.get(
+                            String(id)
+                        );
+
+
+                    request.onsuccess =
+                        function() {
+
+                            resolve(
+                                request.result ||
+                                null
+                            );
+
+                        };
+
+
+                    request.onerror =
+                        function(event) {
+
+                            reject(
+                                event.target.error
+                            );
+
+                        };
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+function getPoster(id) {
+
+    return openDatabase()
+    .then(
+        db => {
+
+            return new Promise(
+                (resolve,reject) => {
+
+                    const transaction =
+                        db.transaction(
+                            POSTER_STORE,
+                            "readonly"
+                        );
+
+
+                    const store =
+                        transaction
+                        .objectStore(
+                            POSTER_STORE
+                        );
+
+
+                    const request =
+                        store.get(
+                            String(id)
+                        );
+
+
+                    request.onsuccess =
+                        function() {
+
+                            resolve(
+                                request.result ||
+                                null
+                            );
+
+                        };
+
+
+                    request.onerror =
+                        function(event) {
+
+                            reject(
+                                event.target.error
+                            );
+
+                        };
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   DATA
+===================================================== */
+
+function getMovies() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(
+                MOVIES_KEY
+            )
+        ) || [];
+
+    }
+
+    catch(error) {
+
+        return [];
+
+    }
+
+}
+
+
+function getCategories() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(
+                CATEGORIES_KEY
+            )
+        ) || [];
+
+    }
+
+    catch(error) {
+
+        return [];
+
+    }
+
+}
+
+
+function getInterpreters() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(
+                INTERPRETERS_KEY
+            )
+        ) || [];
+
+    }
+
+    catch(error) {
+
+        return [];
+
+    }
+
+}
+
+
+function escapeHTML(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   CREATE MOVIE CARD
+===================================================== */
+
+async function createMovieCard(
+    movie
+) {
+
+    const card =
+        document.createElement(
+            "article"
+        );
+
+
+    card.className =
+        "movie-card";
+
+
+    card.dataset.movieId =
+        movie.id;
+
+
+    const link =
+        document.createElement(
+            "a"
+        );
+
+
+    link.href =
+        "#";
+
+
+    link.className =
+        "movie-thumb";
+
+
+    link.addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+            playMovie(
+                movie
+            );
+
+        }
+    );
+
+
+    /* POSTER */
+
+    const image =
+        document.createElement(
+            "img"
+        );
+
+
+    image.alt =
+        movie.title;
+
+
+    image.loading =
+        "lazy";
+
+
+    try {
+
+        const poster =
+            await getPoster(
+                movie.posterId
+            );
+
+
+        if (poster) {
+
+            image.src =
+                URL.createObjectURL(
+                    poster
+                );
+
+        }
+        else {
+
+            image.style.background =
+                "#111";
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(
+            error
+        );
+
+    }
+
+
+    link.appendChild(
+        image
+    );
+
+
+    /* BADGE */
+
+    const badge =
+        document.createElement(
+            "span"
+        );
+
+
+    badge.className =
+        "movie-badge";
+
+
+    badge.textContent =
+        movie.type === "series"
+            ? "SERIES"
+            : "HD";
+
+
+    link.appendChild(
+        badge
+    );
+
+
+    /* PLAY */
+
+    const overlay =
+        document.createElement(
+            "span"
+        );
+
+
+    overlay.className =
+        "movie-overlay";
+
+
+    overlay.innerHTML = `
+
+        <span class="play-btn">
+            ▶
+        </span>
+
+    `;
+
+
+    link.appendChild(
+        overlay
+    );
+
+
+    card.appendChild(
+        link
+    );
+
+
+    /* INFO */
+
+    const info =
+        document.createElement(
+            "div"
+        );
+
+
+    info.className =
+        "movie-info";
+
+
+    const title =
+        document.createElement(
+            "h3"
+        );
+
+
+    title.className =
+        "movie-title";
+
+
+    title.textContent =
+        movie.title;
+
+
+    info.appendChild(
+        title
+    );
+
+
+    const meta =
+        document.createElement(
+            "div"
+        );
+
+
+    meta.className =
+        "movie-meta";
+
+
+    meta.innerHTML = `
+
+        <span>
+            ${escapeHTML(
+                movie.year || ""
+            )}
+            •
+            ${escapeHTML(
+                movie.category || ""
+            )}
+        </span>
+
+        <span class="star">
+            ★
+            ${escapeHTML(
+                movie.rating || 0
+            )}
+        </span>
+
+    `;
+
+
+    info.appendChild(
+        meta
+    );
+
+
+    const interpreter =
+        document.createElement(
+            "p"
+        );
+
+
+    interpreter.className =
+        "interpreter-text";
+
+
+    interpreter.innerHTML = `
+
+        Agasobanuye:
+
+        <strong>
+            ${escapeHTML(
+                movie.interpreter || ""
+            )}
+        </strong>
+
+    `;
+
+
+    info.appendChild(
+        interpreter
+    );
+
+
+    card.appendChild(
+        info
+    );
+
+
+    return card;
+
+}
+
+
+/* =====================================================
+   LOAD MOVIES
+===================================================== */
+
+async function loadMovies(
+    movies = getMovies()
+) {
+
+    const movieGrid =
+        document.getElementById(
+            "moviesGrid"
+        );
+
+
+    const seriesGrid =
+        document.getElementById(
+            "seriesGrid"
+        );
+
+
+    const trendingGrid =
+        document.getElementById(
+            "trendingMovies"
+        );
+
+
+    movieGrid.innerHTML =
+        "";
+
+    seriesGrid.innerHTML =
+        "";
+
+    trendingGrid.innerHTML =
+        "";
+
+
+    if (!movies.length) {
+
+        document
+            .getElementById(
+                "movieNoResult"
+            )
+            .style.display =
+            "block";
+
+
+        document
+            .getElementById(
+                "movieNoResult"
+            )
+            .textContent =
+            "No result found";
+
+
+        return;
+
+    }
+
+
+    document
+        .getElementById(
+            "movieNoResult"
+        )
+        .style.display =
+        "none";
+
+
+    const sorted =
+        [...movies].sort(
+            (a,b) =>
+                Number(
+                    b.createdAt
+                ) -
+                Number(
+                    a.createdAt
+                )
+        );
+
+
+    /* TRENDING = latest 5 */
+
+    const trending =
+        sorted.slice(
+            0,
+            5
+        );
+
+
+    for (
+        const movie of
+        trending
+    ) {
+
+        const card =
+            await createMovieCard(
+                movie
+            );
+
+
+        trendingGrid.appendChild(
+            card
+        );
+
+    }
+
+
+    /* MOVIES / SERIES */
+
+    for (
+        const movie of
+        sorted
+    ) {
+
+        const card =
+            await createMovieCard(
+                movie
+            );
+
+
+        if (
+            movie.type ===
+            "series"
+        ) {
+
+            seriesGrid.appendChild(
+                card
+            );
+
+        }
+        else {
+
+            movieGrid.appendChild(
+                card
+            );
+
+        }
+
+    }
+
+}
+
+
+/* =====================================================
+   PLAY MOVIE
+===================================================== */
+
+async function playMovie(
+    movie
+) {
+
+    const player =
+        document.getElementById(
+            "agasobanuyePlayer"
+        );
+
+
+    const video =
+        document.getElementById(
+            "mainVideo"
+        );
+
+
+    const title =
+        document.getElementById(
+            "playerTitle"
+        );
+
+
+    const episodes =
+        document.getElementById(
+            "episodeButtons"
+        );
+
+
+    player.classList.add(
+        "show"
+    );
+
+
+    title.textContent =
+        movie.title;
+
+
+    episodes.innerHTML =
+        "";
+
+
+    /* SERIES */
+
+    if (
+        movie.type === "series" &&
+        Array.isArray(
+            movie.episodes
+        ) &&
+        movie.episodes.length
+    ) {
+
+        const list =
+            [...movie.episodes]
+            .sort(
+                (a,b) =>
+                    Number(a.number) -
+                    Number(b.number)
+            );
+
+
+        list.forEach(
+            (episode,index) => {
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.className =
+                    "episode-button";
+
+
+                button.textContent =
+                    "Episode " +
+                    episode.number;
+
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        playVideoFile(
+                            episode.videoId,
+                            video
+                        );
+
+
+                        document
+                            .querySelectorAll(
+                                ".episode-button"
+                            )
+                            .forEach(
+                                b =>
+                                    b.classList.remove(
+                                        "active"
+                                    )
+                            );
+
+
+                        button.classList.add(
+                            "active"
+                        );
+
+                    }
+                );
+
+
+                episodes.appendChild(
+                    button
+                );
+
+
+                if (
+                    index === 0
+                ) {
+
+                    button.classList.add(
+                        "active"
+                    );
+
+                }
+
+            }
+        );
+
+
+        await playVideoFile(
+            list[0].videoId,
+            video
+        );
+
+
+        return;
+
+    }
+
+
+    /* NORMAL MOVIE */
+
+    await playVideoFile(
+        movie.videoId,
+        video
+    );
+
+}
+
+
+/* =====================================================
+   PLAY ACTUAL FILE
+===================================================== */
+
+async function playVideoFile(
+    videoId,
+    video
+) {
+
+    try {
+
+        const file =
+            await getVideo(
+                videoId
+            );
+
+
+        if (!file) {
+
+            alert(
+                "Video ntibonetse. Ongera uyishyire kuri Admin."
+            );
+
+            return;
+
+        }
+
+
+        if (
+            video.dataset.objectUrl
+        ) {
+
+            URL.revokeObjectURL(
+                video.dataset.objectUrl
+            );
+
+        }
+
+
+        const url =
+            URL.createObjectURL(
+                file
+            );
+
+
+        video.dataset.objectUrl =
+            url;
+
+
+        video.src =
+            url;
+
+
+        video.load();
+
+
+        video.controls =
+            true;
+
+
+        try {
+
+            await video.play();
+
+        }
+
+        catch(error) {
+
+            console.log(
+                "Browser requires pressing Play."
+            );
+
+        }
+
+    }
+
+    catch(error) {
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "Video playback error."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   CLOSE PLAYER
+===================================================== */
+
+document
+    .getElementById(
+        "closePlayer"
+    )
+    .addEventListener(
+        "click",
+        function() {
+
+            const video =
+                document.getElementById(
+                    "mainVideo"
+                );
+
+
+            video.pause();
+
+
+            if (
+                video.dataset.objectUrl
+            ) {
+
+                URL.revokeObjectURL(
+                    video.dataset.objectUrl
+                );
+
+            }
+
+
+            video.removeAttribute(
+                "src"
+            );
+
+
+            video.load();
+
+
+            document
+                .getElementById(
+                    "agasobanuyePlayer"
+                )
+                .classList.remove(
+                    "show"
+                );
+
+        }
+    );
+
+
+/* =====================================================
+   CATEGORIES
+===================================================== */
+
+function loadCategories() {
+
+    const box =
+        document.getElementById(
+            "categoryButtons"
+        );
+
+
+    box.innerHTML =
+        "";
+
+
+    const all =
+        document.createElement(
+            "button"
+        );
+
+
+    all.type =
+        "button";
+
+
+    all.className =
+        "cat-btn active";
+
+
+    all.textContent =
+        "Byose";
+
+
+    all.onclick =
+        () => {
+
+            document
+                .querySelectorAll(
+                    ".movie-card"
+                )
+                .forEach(
+                    card =>
+                        card.style.display =
+                        ""
+                );
+
+        };
+
+
+    box.appendChild(
+        all
+    );
+
+
+    getCategories()
+        .forEach(
+            category => {
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.type =
+                    "button";
+
+
+                button.className =
+                    "cat-btn";
+
+
+                button.textContent =
+                    category.name;
+
+
+                button.onclick =
+                    () => {
+
+                        document
+                            .querySelectorAll(
+                                ".movie-card"
+                            )
+                            .forEach(
+                                card => {
+
+                                    const movieId =
+                                        card.dataset
+                                            .movieId;
+
+
+                                    const movie =
+                                        getMovies()
+                                            .find(
+                                                m =>
+                                                    String(
+                                                        m.id
+                                                    ) ===
+                                                    String(
+                                                        movieId
+                                                    )
+                                            );
+
+
+                                    if (
+                                        movie &&
+                                        movie.category
+                                            .toLowerCase() ===
+                                        category.name
+                                            .toLowerCase()
+                                    ) {
+
+                                        card.style.display =
+                                            "";
+
+                                    }
+                                    else {
+
+                                        card.style.display =
+                                            "none";
+
+                                    }
+
+                                }
+                            );
+
+                    };
+
+
+                box.appendChild(
+                    button
+                );
+
+            }
+        );
+
+}
+
+
+/* =====================================================
+   ABASOBANUZI
+===================================================== */
+
+function loadInterpreters() {
+
+    const box =
+        document.getElementById(
+            "interpreterGrid"
+        );
+
+
+    box.innerHTML =
+        "";
+
+
+    getInterpreters()
+        .forEach(
+            interpreter => {
+
+                const movies =
+                    getMovies()
+                        .filter(
+                            movie =>
+                                movie.interpreter ===
+                                interpreter.name
+                        );
+
+
+                const item =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                item.className =
+                    "interpreter";
+
+
+                item.innerHTML = `
+
+                    <div
+                        style="
+                            padding:20px;
+                            text-align:center;
+                        "
+                    >
+
+                        <h3
+                            class="interpreter-name">
+
+                            ${escapeHTML(
+                                interpreter.name
+                            )}
+
+                        </h3>
+
+
+                        <p
+                            class="interpreter-count">
+
+                            ${movies.length}
+                            Films
+
+                        </p>
+
+                    </div>
+
+                `;
+
+
+                item.style.cursor =
+                    "pointer";
+
+
+                item.addEventListener(
+                    "click",
+                    async () => {
+
+                        if (
+                            !movies.length
+                        ) {
+
+                            alert(
+                                "Nta film y'uyu musobanuzi iracyashyirwaho."
+                            );
+
+                            return;
+
+                        }
+
+
+                        await loadMovies(
+                            movies
+                        );
+
+
+                        document
+                            .getElementById(
+                                "movies"
+                            )
+                            .scrollIntoView({
+                                behavior:"smooth"
+                            });
+
+                    }
+                );
+
+
+                box.appendChild(
+                    item
+                );
+
+            }
+        );
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+document
+    .getElementById(
+        "searchForm"
+    )
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+            event.preventDefault();
+
+
+            const query =
+                document
+                    .getElementById(
+                        "searchInput"
+                    )
+                    .value
+                    .trim()
+                    .toLowerCase();
+
+
+            const movies =
+                getMovies();
+
+
+            if (!query) {
+
+                await loadMovies(
+                    movies
+                );
+
+                return;
+
+            }
+
+
+            const results =
+                movies.filter(
+                    movie => {
+
+                        return (
+
+                            String(
+                                movie.title
+                            )
+                            .toLowerCase()
+                            .includes(
+                                query
+                            )
+
+                            ||
+
+                            String(
+                                movie.category
+                            )
+                            .toLowerCase()
+                            .includes(
+                                query
+                            )
+
+                            ||
+
+                            String(
+                                movie.interpreter
+                            )
+                            .toLowerCase()
+                            .includes(
+                                query
+                            )
+
+                        );
+
+                    }
+                );
+
+
+            await loadMovies(
+                results
+            );
+
+
+            if (!results.length) {
+
+                document
+                    .getElementById(
+                        "movieNoResult"
+                    )
+                    .style.display =
+                    "block";
+
+
+                document
+                    .getElementById(
+                        "movieNoResult"
+                    )
+                    .textContent =
+                    "No result found";
+
+            }
+
+        }
+    );
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+document
+    .getElementById(
+        "menuToggle"
+    )
+    .addEventListener(
+        "click",
+        function() {
+
+            document
+                .getElementById(
+                    "navLinks"
+                )
+                .classList.toggle(
+                    "active"
+                );
+
+        }
+    );
+
+
+/* =====================================================
+   THEME
+===================================================== */
+
+document
+    .getElementById(
+        "themeButton"
+    )
+    .addEventListener(
+        "click",
+        function() {
+
+            document.body.classList.toggle(
+                "light-theme"
+            );
+
+
+            if (
+                document.body.classList.contains(
+                    "light-theme"
+                )
+            ) {
+
+                document.body.style.background =
+                    "#fff";
+
+                document.body.style.color =
+                    "#111";
+
+                localStorage.setItem(
+                    "agasobanuye_theme",
+                    "light"
+                );
+
+            }
+            else {
+
+                document.body.style.background =
+                    "";
+
+                document.body.style.color =
+                    "";
+
+                localStorage.setItem(
+                    "agasobanuye_theme",
+                    "dark"
+                );
+
+            }
+
+        }
+    );
+
+
+/* =====================================================
+   START
+===================================================== */
+
+async function startIndex() {
+
+    await loadMovies();
+
+    loadCategories();
+
+    loadInterpreters();
+
+
+    /*
+      Important diagnostic message.
+    */
+
+    console.log(
+        "AGASOBANUYE INDEX READY"
+    );
+
+    console.log(
+        "Movies:",
+        getMovies()
+    );
+
+}
+
+
+startIndex();
+
+</script>
+
+</body>
+
+</html>
